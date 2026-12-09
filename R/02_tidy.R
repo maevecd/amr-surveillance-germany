@@ -39,5 +39,41 @@ ears_core <- ears |>
   select(pathogen, antibiotic, indicator, time,
          region_code, region_name, num_value)
 
-glimpse(ears_core)
-count(ears_core, indicator)
+# Reshape: one row per pathogen × antibiotic × country × year -------
+# Each indicator becomes its own column
+ears_wide <- ears_core |>
+  pivot_wider(
+    names_from  = indicator,
+    values_from = num_value
+  ) |>
+  rename(
+    n_tested           = `Total tested isolates`,
+    n_resistant        = `R - resistant isolates`,
+    pct_resistant_ecdc = `R - resistant isolates, percentage`
+  )
+
+# Compute own % resistant ------------------------------------------
+# ECDC's % is missing for 1,718 combinations; compute it from counts
+ears_wide <- ears_wide |>
+  mutate(pct_resistant = n_resistant / n_tested * 100)
+
+# Check: own % vs ECDC's % (where ECDC gives one) --------------------
+ears_wide |>
+  filter(!is.na(pct_resistant_ecdc)) |>
+  mutate(diff = pct_resistant - pct_resistant_ecdc) |>
+  summarise(
+    n_compared   = n(),
+    max_abs_diff = max(abs(diff))
+  )
+# Result (2026-12-09): own % matches ECDC % for all 16,961 rows where
+# ECDC gives one (max diff ~1e-8, rounding). Use pct_resistant.
+# Note: 554 rows have n_tested < 10 -> % unstable; 57 rows at 100%
+# (up to 211 tested). Set a minimum n_tested in the analysis.
+
+# Save tidy table ----------------------------------------------------
+ears_tidy <- ears_wide |>
+  select(pathogen, antibiotic, region_code, region_name, time,
+         n_tested, n_resistant, pct_resistant)
+
+glimpse(ears_tidy)   # final check: 18,679 rows, 8 columns
+write_csv(ears_tidy, "data/ears_tidy.csv")
