@@ -8,19 +8,19 @@ Purpose: map the routes by which a carbapenem-resistant *Klebsiella pneumoniae* 
 
 ## 1. Flowchart
 
-Source numbers in brackets refer to section 5.
+Source numbers in parentheses refer to section 5.
 
 ```mermaid
 flowchart TD
-    P[Patient sample] --> L[Medical laboratory]
-    L -->|participating labs, continuous transmission [S1]| ARS[ARS - RKI]
-    ARS -->|selected anonymised raw data, once a year [S1]| EARS[EARS-Net - ECDC]
-    ARS -->|selected aggregated data, since 2016 [S1]| GLASS[WHO GLASS]
-    L -->|legal notification, IfSG para. 7 [S5, S6]| GA[Local health office]
-    GA -->|by next working day [S7]| LAND[State authority]
-    LAND -->|by next working day [S7]| RKI[RKI]
-    L -->|optional, free submission of isolates with suspected carbapenemase [S10]| NRZ[NRZ for gram-negative hospital pathogens]
-    NRZ -->|annual report in Epidemiologisches Bulletin [S10, S11]| PUB[Public report]
+    P["Patient sample"] --> L["Medical laboratory"]
+    L -->|"voluntary, continuous (S1, S2)"| ARS["ARS (RKI)"]
+    ARS -->|"raw data, yearly (S1)"| EARS["EARS-Net (ECDC)"]
+    ARS -->|"aggregated, since 2016 (S1)"| GLASS["WHO GLASS"]
+    L -->|"mandatory, within 24 h (S5, S7c)"| GA["Local health office"]
+    GA -->|"next working day (S7)"| LAND["State authority"]
+    LAND -->|"next working day (S7)"| RKI["RKI"]
+    L -->|"optional isolate submission (S10)"| NRZ["NRZ, gram-negative pathogens"]
+    NRZ -->|"annual report (S10, S11)"| PUB["Epidemiologisches Bulletin"]
 ```
 
 ## 2. Evaluation table
